@@ -24,7 +24,7 @@ createsuperuser:
 	$(COMPOSE) exec backend python manage.py createsuperuser
 
 seed:
-	@echo "Seed data will be available in Milestone 8. Run: make migrate && make createsuperuser"
+	$(COMPOSE) exec backend python manage.py seed_demo_data
 
 test:
 	$(COMPOSE) exec -e DJANGO_SETTINGS_MODULE=config.settings.test backend pytest
